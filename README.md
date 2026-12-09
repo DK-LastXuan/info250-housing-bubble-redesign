@@ -6,8 +6,8 @@ We reconstruct and redesign Visual Capitalist and Terzo’s housing bubble risk 
 
 ## View the project
 
-- **Live interactive article** — GitHub Pages link pending.
-- **GitHub repository** — Repository link pending.
+- [Live interactive article](https://dk-lastxuan.github.io/info250-housing-bubble-redesign/)
+- [GitHub repository](https://github.com/DK-LastXuan/info250-housing-bubble-redesign)
 - [Article source](article.md) and [Jupyter notebook](Housing_Risk_Project2.ipynb).
 
 ## Run the notebook locally

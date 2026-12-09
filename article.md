@@ -2,6 +2,8 @@
 
 *By Group 14 · Information Visualization · December 2026*
 
+<a href="https://github.com/DK-LastXuan/info250-housing-bubble-redesign" target="_blank" rel="noopener noreferrer">GitHub</a> · [Live interactive article](https://dk-lastxuan.github.io/info250-housing-bubble-redesign/)
+
 > **Abstract.** Viral data posters grab attention quickly, yet visual shortcuts often hide comparisons readers care about most. We examine and redesign Visual Capitalist and Terzo’s December 2025 map of the *UBS Global Real Estate Bubble Index* across 21 major cities. After replicating the poster in Python, we found that fewer than half of the cities carry map labels or scores, one-decimal rounding creates phantom ties, and unaligned spikes hinder comparison. Guided by cognitive theory, graphical integrity, and in-class critique, we built a high-contrast dark redesign placing all 21 cities on one zero-based scale beside direct-labeled regional maps—plus an offline interactive explorer. Removing clutter while respecting human vision turns a flashy poster into a trustworthy analytical graphic.
 
 ---
@@ -129,9 +131,9 @@ Visual literacy improves one honest graphic at a time. Before sharing or publish
 
 <div class="community-card">
   <div class="community-title">Open Sharing &amp; Community Publication</div>
-  <p>We are publishing the reproducible notebook, interactive explorer, and essay across developer and social communities (links will be updated upon release):</p>
+  <p>The notebook, data, and interactive article are available through GitHub. Social and community links will be added after publication.</p>
   <ul class="community-list">
-    <li><strong>GitHub Repository &amp; Live Page:</strong> <span class="pending-tag">Pending URL</span> — Notebook, data, and hosted HTML.</li>
+    <li><strong>GitHub Repository &amp; Live Page:</strong> <a href="https://github.com/DK-LastXuan/info250-housing-bubble-redesign" target="_blank" rel="noopener noreferrer">GitHub repository</a> · <a href="https://dk-lastxuan.github.io/info250-housing-bubble-redesign/" target="_blank" rel="noopener noreferrer">Browse the live article</a> — Notebook, data, and hosted HTML.</li>
     <li><strong>X / Twitter Thread:</strong> <span class="pending-tag">Pending URL</span> — Before/after visual thread.</li>
     <li><strong>Community Article:</strong> <span class="pending-tag">Pending URL</span> — Public blog edition.</li>
   </ul>
