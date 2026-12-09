@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Is Vancouver? Redesigning a Viral Housing-Bubble Map for Clarity and Honesty</title>
+<style>
+:root {
+  --bg: #FAF9F6;
+  --surface: #FFFFFF;
+  --dark: #0F141A;
+  --dark-hover: #1C2632;
+  --ink: #1A202C;
+  --body: #2D3748;
+  --muted: #64748B;
+  --rule: #E2E8F0;
+  --accent: #C81E38;
+  --accent-bright: #F4435C;
+  --link: #1D4ED8;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--body);
+  font: 17px/1.72 "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ego2Web-inspired academic editorial Hero */
+.hero {
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+  padding: clamp(34px, 5vw, 62px) 20px clamp(26px, 3.6vw, 40px);
+  text-align: center;
+}
+.hero-inner {
+  max-width: 920px;
+  margin: 0 auto;
+}
+.kicker {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  color: #475569;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.hero h1 {
+  margin: 0 auto 12px;
+  max-width: 820px;
+  color: var(--ink);
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+.byline {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+/* Ego2Web-style pill action buttons */
+.pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 22px;
+}
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--dark);
+  color: #F4F6F8;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 1px solid #253240;
+  box-shadow: 0 2px 8px rgba(15, 20, 26, 0.12);
+  transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+}
+.pill-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+.pill-btn:hover {
+  transform: translateY(-1px);
+  background: var(--dark-hover);
+  border-color: var(--accent-bright);
+  color: #FFFFFF;
+}
+.pill-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.pill-btn.primary:hover {
+  background: #A9182E;
+  border-color: #A9182E;
+}
+.pill-btn.pending {
+  background: #24303C;
+  color: #CBD5E1;
+  border-color: #364758;
+}
+.pill-sub {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #E2E8F0;
+}
+
+/* Subtle anchor navigation */
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  padding-top: 14px;
+  border-top: 1px solid #EEF2F6;
+  font-size: 0.86rem;
+}
+.section-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+}
+.section-nav a:hover { color: var(--accent); }
+
+/* Dual-width magazine article layout (740px reading measure + 1140px wide showcases) */
+article {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(26px, 4vw, 48px) clamp(16px, 3vw, 32px) 72px;
+}
+article > h2,
+article > h3,
+article > p,
+article > ul,
+article > ol,
+article > blockquote,
+article > hr,
+article > figure,
+.community-card {
+  max-width: 740px;
+  margin-left: auto;
+  margin-right: auto;
+}
+h2, h3 {
+  color: var(--ink);
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  margin-top: 2.3rem;
+  margin-bottom: 0.85rem;
+  scroll-margin-top: 20px;
+}
+h3 {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  margin-top: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+p { margin-top: 0; margin-bottom: 1.05rem; }
+blockquote {
+  margin-top: 0.4rem;
+  margin-bottom: 1.8rem;
+  padding: 1.1rem 1.35rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--ink);
+  font-size: 0.98rem;
+  box-shadow: 0 2px 12px rgba(15, 20, 26, 0.04);
+}
+blockquote p { margin: 0; }
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+a:hover { color: var(--accent); }
+code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.87em;
+  background: #EEF2F6;
+  color: #0F172A;
+  padding: 0.12em 0.36em;
+  border-radius: 4px;
+}
+ul, ol {
+  margin-top: 0.4rem;
+  margin-bottom: 1.2rem;
+  padding-left: 1.45rem;
+}
+li { margin-bottom: 0.55rem; }
+
+/* Figures & Side-by-Side Comparison Grid (fixes 390px mobile overflow permanently) */
+figure {
+  margin-top: 1.7rem;
+  margin-bottom: 1.9rem;
+  padding: 0;
+}
+figure img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  box-shadow: 0 6px 22px rgba(15, 20, 26, 0.08);
+  display: block;
+  margin: 0 auto;
+}
+figcaption, .caption {
+  margin-top: 0.65rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: left;
+  font-style: italic;
+}
+.compare-grid {
+  max-width: 1040px;
+  margin: 1.8rem auto 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+.compare-grid figure {
+  margin: 0;
+  max-width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: 0 4px 18px rgba(15, 20, 26, 0.06);
+}
+.compare-grid figure img {
+  max-width: min(100%, 620px);
+  box-shadow: none;
+  border-radius: 6px;
+}
+.fig-badge {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--dark);
+  color: #F4F6F8;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Wide breakout showcase for Figure 6 & Figure 7 */
+.wide-showcase {
+  max-width: 1140px;
+  margin: 1.9rem auto 2.2rem;
+}
+.wide-showcase figure {
+  max-width: 100%;
+  margin: 0;
+}
+.wide-showcase figure img {
+  width: 100%;
+  border: 1px solid #253240;
+  box-shadow: 0 10px 30px rgba(15, 20, 26, 0.16);
+}
+.explorer-frame {
+  width: 100%;
+  height: clamp(640px, 60vw, 850px);
+  display: block;
+  border: 1px solid #253240;
+  border-radius: 10px;
+  background: #0F141A;
+  box-shadow: 0 10px 30px rgba(15, 20, 26, 0.16);
+}
+.print-fallback { display: none; }
+
+/* Community Sharing Card */
+.community-card {
+  margin-top: 1rem;
+  margin-bottom: 1.6rem;
+  padding: 1.15rem 1.35rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(15, 20, 26, 0.04);
+}
+.community-title {
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.45rem;
+  font-size: 1.02rem;
+}
+.community-list {
+  margin-bottom: 0.2rem;
+}
+.pending-tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  color: #475569;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+@media (max-width: 780px) {
+  .compare-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .pill-btn {
+    padding: 7px 13px;
+    font-size: 0.84rem;
+  }
+  .explorer-frame {
+    height: 760px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pill-btn { transition: none; }
+}
+
+/* Clean compact A4 print layout (no orphan pages, no dead interactive iframe) */
+@media print {
+  body { background: #FFFFFF; font-size: 10.5pt; line-height: 1.5; }
+  .hero { padding: 10pt 0 12pt; border-bottom: 1px solid #CBD5E1; }
+  .pill-bar, .section-nav, .explorer-frame, .screen-only { display: none !important; }
+  .print-fallback {
+    display: block;
+    padding: 8pt 10pt;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    background: #F8FAFC;
+    font-size: 9.5pt;
+    color: #334155;
+  }
+  article { padding: 12pt 0 0; max-width: 100%; }
+  article > *, .compare-grid, .wide-showcase { max-width: 100%; }
+  .compare-grid { grid-template-columns: 1fr 1fr; gap: 10pt; break-inside: avoid; }
+  .compare-grid figure { padding: 6pt; box-shadow: none; }
+  .compare-grid figure img { max-height: 36vh; width: auto; }
+  figure img { max-height: 44vh; width: auto; box-shadow: none; }
+  figure, blockquote, .community-card { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  a { color: #1A202C; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">INFO250 · Information Visualization · Group 14</div>
+    <h1>Where Is Vancouver? Redesigning a Viral Housing-Bubble Map for Clarity and Honesty</h1>
+    <p class="byline">By Group 14 · Information Visualization · December 2026</p>
+    <!-- Ego2Web-style action pills: replace #community hrefs once GitHub / X / blog posts are published -->
+    <nav class="pill-bar" aria-label="Project links and community sharing">
+      <a class="pill-btn primary" href="#figure-7"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 14l4-4 4 4 5-6"/></svg><span>Interactive Explorer</span></a>
+      <a class="pill-btn" href="https://www.voronoiapp.com/real-estate/Mapped-The-Biggest-Housing-Bubble-Risks-Globally-7348" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg><span>Original Poster</span></a>
+      <a class="pill-btn pending" href="#community" title="Link will be updated after GitHub publication"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span><span class="pill-sub">Soon</span></a>
+      <a class="pill-btn pending" href="#community" title="Link will be updated after X/Twitter publication"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X / Twitter</span><span class="pill-sub">Soon</span></a>
+      <a class="pill-btn pending" href="#community" title="Link will be updated after community publication"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Community Post</span><span class="pill-sub">Soon</span></a>
+    </nav>
+    <nav class="section-nav" aria-label="Article sections">
+      <a href="#overview">Overview</a>
+      <a href="#replica">Replication</a>
+      <a href="#audit">Audit</a>
+      <a href="#feedback">Feedback</a>
+      <a href="#redesign">Redesign</a>
+      <a href="#figure-7">Interactive</a>
+      <a href="#community">Community &amp; Sources</a>
+    </nav>
+  </div>
+</header>
+<article>
+<blockquote>
+<p><strong>Abstract.</strong> Viral data posters grab attention quickly, yet visual shortcuts often hide comparisons readers care about most. We examine and redesign Visual Capitalist and Terzo’s December 2025 map of the <em>UBS Global Real Estate Bubble Index</em> across 21 major cities. After replicating the poster in Python, we found that fewer than half of the cities carry map labels or scores, one-decimal rounding creates phantom ties, and unaligned spikes hinder comparison. Guided by cognitive theory, graphical integrity, and in-class critique, we built a high-contrast dark redesign placing all 21 cities on one zero-based scale beside direct-labeled regional maps—plus an offline interactive explorer. Removing clutter while respecting human vision turns a flashy poster into a trustworthy analytical graphic.</p>
+</blockquote>
+<hr />
+<h2 id="overview">Why One Missing City Matters</h2>
+<p>Few economic metrics feel as personal as housing affordability. Whether you are choosing where to work after graduation or saving for an apartment, a headline about <strong>global real estate bubble risk</strong> triggers one immediate question: <em>Where does my city sit—and how does it compare with places I know?</em></p>
+<p>On December 17, 2025, Visual Capitalist and Terzo published <em>The Biggest Real Estate Bubble Risks</em> (<a href="https://www.voronoiapp.com/real-estate/Mapped-The-Biggest-Housing-Bubble-Risks-Globally-7348">original poster on Voronoi</a>), based on the <a href="https://www.ubs.com/global/en/media/display-page-ndp/en-20250923-grebi25.html">2025 UBS Global Real Estate Bubble Index</a> (data collected through August 28, 2025). The poster makes a strong first impression: Miami, Tokyo, and Zurich anchor one global story, and a callout highlights Miami’s steep price-to-rent gap.</p>
+<p>Yet a quick lookup exposes deeper cracks. Find <strong>Toronto</strong> in the North American circle below: a blue spike carries its name, rank (<code>#8</code>), and score (<code>0.8</code>). Now try <strong>Vancouver</strong>. Its name sits four places after Toronto along the top strip, but on the map it has no name, badge, or score. You see the <em>order</em>, not the <em>gap</em>.</p>
+<p>We redesigned this graphic to preserve its global scope and dark style while giving someone looking up Vancouver, Milan, or São Paulo the same clarity as someone looking up Miami.</p>
+<hr />
+<h2 id="replica">Reading the Poster—and Rebuilding It First</h2>
+<p>Understanding a chart begins with its <strong>context</strong>. The poster targets a broad business and social-media <strong>readership</strong>; its <strong>purpose</strong> is explanatory, summarizing UBS’s 2025 snapshot across 21 cities. The data are <strong>time-sensitive</strong>: each score reflects conditions collected through August 28, 2025 (combining price-to-rent, price-to-income, credit, and construction measures). Higher values signal greater valuation imbalance—not a crash date—and one city never represents an entire country.</p>
+<p>Its <strong>visual variables</strong> use four channels: <strong>position</strong> (geography on the map; rank <code>1</code>–<code>21</code> along the top strip), <strong>length</strong> (spike height for index score), <strong>color</strong> (four ordered risk tiers), and <strong>numbered badges</strong> (linking top-10 cities across views).</p>
+<p>Before changing anything, we <strong>replicated the poster in Python</strong> from verified UBS scores (checked against report page 5) and Natural Earth geometry (Figures 1–2), exposing every crowding bottleneck in Europe and North America.</p>
+<div class="compare-grid">
+  <figure>
+    <span class="fig-badge">Original Poster</span>
+    <img src="figures/fig1_original_poster.png" alt="Original 2025 housing bubble poster">
+    <figcaption><strong>Figure 1.</strong> Published poster by Visual Capitalist and Terzo (Dec. 17, 2025; UBS data collected through Aug. 28, 2025). Try finding a name and score for Toronto, then Vancouver.</figcaption>
+  </figure>
+  <figure>
+    <span class="fig-badge">Python Replica</span>
+    <img src="figures/fig2_replica.png" alt="Python replica of original poster">
+    <figcaption><strong>Figure 2.</strong> Our Python reconstruction using UBS 2025 scores and Natural Earth geometry, reproducing the tilted strip, one-decimal spikes, circular lenses, and selective top-10 labels.</figcaption>
+  </figure>
+</div>
+
+<hr />
+<h2 id="audit">Four Flaws Exposed by Cognitive and Visual Principles</h2>
+<h3>1. Selective labeling creates a spotlight bias</h3>
+<p>Auditing every city on the original map revealed a clear skew: <strong>all 7 High- and Elevated-risk cities carry direct map labels, only 3 of 7 Moderate-risk cities do, and 0 of 7 Low-risk cities do</strong> (Figure 3).</p>
+<figure><img alt="Direct map label audit by risk class" src="figures/fig3_label_coverage.png" /><figcaption>Figure 3. Direct name-and-score map labels by risk class. Every low-risk market—including London, New York, Paris, and São Paulo—goes unlabeled.</figcaption></figure>
+<p>Classic cognitive theory notes that human <strong>working memory</strong> holds only a few items at once (often cited as roughly 7 ± 2 chunks). Leaving 11 cities unlabeled requires readers to look back and forth between the rotated top strip, tiny flag icons, and unmarked spikes—adding lookup steps and inviting <strong>cognitive tunneling</strong>, where attention locks onto three pink peaks while the rest of the dataset fades into the background.</p>
+<h3>2. Tilted text, unaligned baselines, and rounding blur comparisons</h3>
+<p>Adding 11 map labels alone would still leave three structural flaws:</p>
+<ul>
+<li><strong>Rotated text slows scanning.</strong> All 21 names on the top strip tilt at 45 degrees; horizontal labels read left to right naturally.</li>
+<li><strong>Unaligned baselines weaken proportional judgment.</strong> Because spikes rise from different latitudes, readers lack a common origin. <strong>São Paulo’s cyan mark points downward</strong>, yet without a shared zero line or printed score, its negative value (<code>−0.10</code>) is easy to miss.</li>
+<li><strong>Rounding blurs gaps while missing labels hide ties.</strong> As Figure 4 shows, one-decimal rounding turns Tokyo (<code>1.59</code>) and Zurich (<code>1.55</code>) into identical <code>1.6</code> labels—hiding a <code>0.04</code> gap—while Frankfurt (<code>0.76</code>) and Vancouver (<code>0.76</code>), <strong>tied at the reported two-decimal precision</strong>, lack map scores altogether. Rounding also creates gapped brackets (<code>below 0.5</code>, <code>0.6–1.0</code>, <code>1.1–1.5</code>, <code>1.6 and above</code>) instead of UBS’s official thresholds (<code>&lt; 0.50</code>, <code>0.50–1.00</code>, <code>1.00–1.50</code>, <code>&gt; 1.50</code>; no surveyed city sits on <code>0.50</code>, <code>1.00</code>, or <code>1.50</code>, and boundary inclusion follows UBS’s methodology).</li>
+</ul>
+<figure><img alt="Rounding distortion vs exact tie" src="figures/fig4_rounding_ties.png" /><figcaption>Figure 4. One-decimal rounding blurs Tokyo and Zurich’s <code>0.04</code> difference into identical <code>1.6</code> labels, while missing labels leave Frankfurt and Vancouver’s <code>0.76</code> tie invisible on the map.</figcaption></figure>
+<h3 id="feedback">3. Revising after feedback: why we dropped our first draft’s extra panel</h3>
+<p>Strong visualizations emerge through <strong>revision and outside feedback</strong>. Our first redesign draft added a second panel titled <em>&ldquo;Gap to next city&rdquo;</em> to highlight the sharp <code>0.44</code>-point drop after Zurich (<code>1.55</code> to <code>1.11</code>), alongside a small locator naming only three cities.</p>
+<p>During an <strong>in-class working-session critique</strong>, reviewers flagged two issues. First, <em>&ldquo;gap to next city&rdquo;</em> required decoding a second derived axis for differences already visible on one scale. Second, comparing only adjacent rows forced Vancouver (<code>0.76</code>) against Munich (<code>0.64</code>, gap <code>0.12</code>) instead of Toronto (<code>0.80</code>, gap <code>0.04</code>) (Figure 5), while naming only three cities on a 21-dot locator discarded geographic information from the original poster.</p>
+<figure><img alt="Earlier draft vs revised shared scale" src="figures/fig5_draft_comparison.png" /><figcaption>Figure 5. Worked reconstruction on four selected cities contrasting our earlier adjacent-gap draft (left) with a shared score axis (right; zoomed to 0.60–0.85 for local detail), letting readers compare any pair freely.</figcaption></figure>
+<p>That critique crystallized our core rule: <strong>never discard original information to look simpler, and let one honest scale support every comparison.</strong></p>
+<hr />
+<h2 id="redesign">The Redesign: One Zero-Based Scale, Three Direct-Labeled Maps</h2>
+<p>Figure 6 presents our revised static visualization. It retains every surveyed city, exact two-decimal score, published order, official UBS risk class, geographic position, Miami’s steep price-to-rent gap, and the August 28, 2025 data cutoff—while keeping the original obsidian dark palette so it reads as an improved evolution of the same poster.</p>
+<div class="wide-showcase">
+  <figure>
+    <img src="figures/fig6_static_redesign.png" alt="Final static dark redesign showing all 21 cities on a zero-baseline lollipop scale alongside world, North America, and Europe maps">
+    <figcaption><strong>Figure 6.</strong> Final static redesign: one zero-based horizontal scale (left) paired with a world overview and direct-labeled North America (A) and Europe (B) insets (right).</figcaption>
+  </figure>
+</div>
+
+<p>Five targeted changes drive the improvement—and generalize to other charts:</p>
+<ol>
+<li><strong>A shared zero-baseline lollipop scale.</strong> Anchoring all 21 stems at <code>0</code> restores <strong>proportional representation</strong>. Names read horizontally, two-decimal scores align cleanly, pairs tied at the reported precision (<code>Toronto</code>/<code>Sydney</code> <code>0.80</code>; <code>Frankfurt</code>/<code>Vancouver</code> <code>0.76</code>) match visibly, and <strong>São Paulo (<code>−0.10</code>)</strong> extends left of zero. <em>General rule:</em> use one zero-based axis whenever rankings carry magnitudes or negative values.</li>
+<li><strong>Higher data-ink ratio.</strong> We stripped heavy boxes, halos, rank medallions, map graticules, and 21 colorful flags—over half containing bright red that competes with High-risk crimson—using muted 3-letter ISO codes (<code>USA</code>, <code>CAN</code>, <code>CHE</code>) instead. Subtle four-tier bands, colored rank digits, and a borderless summary (<code>21</code>, <code>3</code>, <code>1.73</code>, <code>−0.10</code>) keep hierarchy clean. <em>General rule:</em> cut decoration competing with data.</li>
+<li><strong>Ordered hues paired with distinct shapes.</strong> Matching <strong>proceduralization</strong> (cool = calm, red = alert), we use a monotonic palette (<strong>steel blue <code>■</code> → warm gold <code>●</code> → burnt orange <code>◆</code> → crimson <code>▲</code></strong>) plus four shapes so risk classes stay readable without relying on color alone. <em>General rule:</em> pair ordered palettes with redundant shapes.</li>
+<li><strong>Direct labeling across three maps.</strong> <strong>The world overview labels six cities, while the enlarged North America (A) and Europe (B) insets label the remaining fifteen (<code>6</code> and <code>9</code> respectively)</strong>—each showing name and exact score (<code>Vancouver 0.76</code>, <code>Zurich 1.55</code>). Clean <code>A / B</code> labels replace diagonal zoom lines that would slice across continents. <em>General rule:</em> pair crowded regions with labeled insets.</li>
+<li><strong>Offline interactive linking.</strong> Built from the same Python SVG, Figure 7 applies <strong>Shneiderman’s framework</strong>: <strong>Relate</strong> (click any city row or map label for single-city focus across views while dimming the other 20), <strong>Filter</strong> (tier buttons to <strong>highlight</strong> a class), and <strong>Details-on-demand</strong> (tooltips, tie alerts, Miami’s price-to-rent context, and guided tour), plus a keyboard-accessible <em>View maps</em> control on narrow screens.</li>
+</ol>
+<div class="wide-showcase interactive-wrapper" id="figure-7">
+  <iframe class="explorer-frame" src="explorer.html" title="Interactive 2025 Global Real Estate Bubble Risk Explorer"></iframe>
+  <p class="print-fallback"><strong>Figure 7 (Interactive Edition):</strong> Available interactively in <code>explorer.html</code> and <code>article.html</code>; all 21 values and regional locations match the static view in Figure 6 above.</p>
+  <p class="caption screen-only"><strong>Figure 7.</strong> Interactive edition built from the exact same Python SVG. Click <strong>Vancouver</strong> for single-city focus across views, click <strong>Low</strong> to highlight all seven cities left unlabeled on the original poster (clicking any city exits tier mode into single-city focus), or <a href="explorer.html" target="_blank" rel="noopener noreferrer">open full-screen</a>.</p>
+</div>
+
+<hr />
+<h2>Final Reflections and Trade-Offs</h2>
+<p>Our automated SVG audit verifies that all <strong>21 city names, two-decimal scores, and interactive attributes</strong> are present in the vector output (<code>6</code> global, <code>6</code> North America, <code>9</code> Europe), preserving both reported ties and São Paulo’s negative value; manual checks across desktop and 390 px mobile viewports confirmed label separation and horizontal scroll usability.</p>
+<p>Still, every design involves trade-offs. Giving all 21 markets equal clarity requires a wider layout than a vertical phone poster, so narrow screens rely on horizontal scrolling, the <em>View maps</em> shortcut, or the city dropdown. Moreover, a single 2025 snapshot documents valuation imbalances through August 28, 2025—not future crash timing. Where a publication only wants a quick teaser on three outliers, selective callouts may suffice; whenever readers are invited to look up <em>their own city</em>, completeness and honest scales matter far more than dramatic spikes.</p>
+<hr />
+<h2>Key Takeaways: Toward More Honest Visualizations</h2>
+<p>Five practical habits travel directly from this redesign to any chart you build or read:</p>
+<ol>
+<li><strong>Answer every reader’s lookup, not just the top headline.</strong> If 21 items are ranked, make every value recoverable.</li>
+<li><strong>Give geography and quantity their own channels.</strong> Use maps for place, a shared zero-baseline axis for magnitude, and consistent names, colors, and shapes to connect them.</li>
+<li><strong>Protect precision and readability.</strong> Avoid unnecessary rounding, align legend thresholds with source definitions, and keep labels horizontal.</li>
+<li><strong>Spend color and ink on data alone.</strong> Match ordered palettes to human intuition, pair hue with shape, and cut decorative clutter.</li>
+<li><strong>Iterate with real readers.</strong> When critique exposes confusion over an extra panel or label, treat that friction as a signal to simplify.</li>
+</ol>
+<p>Visual literacy improves one honest graphic at a time. Before sharing or publishing your next chart, ask one simple question: <em>Can every reader find the point they came looking for—and trust the comparison their eyes are making?</em></p>
+<hr />
+<h2 id="community">Community Sharing &amp; Sources</h2>
+<div class="community-card">
+  <div class="community-title">Open Sharing &amp; Community Publication</div>
+  <p>We are publishing the reproducible notebook, interactive explorer, and essay across developer and social communities (links will be updated upon release):</p>
+  <ul class="community-list">
+    <li><strong>GitHub Repository &amp; Live Page:</strong> <span class="pending-tag">Pending URL</span> — Notebook, data, and hosted HTML.</li>
+    <li><strong>X / Twitter Thread:</strong> <span class="pending-tag">Pending URL</span> — Before/after visual thread.</li>
+    <li><strong>Community Article:</strong> <span class="pending-tag">Pending URL</span> — Public blog edition.</li>
+  </ul>
+</div>
+
+<ul>
+<li><strong>Original visualization:</strong> Visual Capitalist &amp; Terzo, <em>Mapped: The Biggest Housing Bubble Risks Globally</em> (December 17, 2025), publicly available on <a href="https://www.voronoiapp.com/real-estate/Mapped-The-Biggest-Housing-Bubble-Risks-Globally-7348">Voronoi</a>.</li>
+<li><strong>Underlying data:</strong> UBS, <em>Global Real Estate Bubble Index 2025</em> (September 2025, pp. 5, 24–25; data collected through August 28, 2025), <a href="https://www.ubs.com/global/en/media/display-page-ndp/en-20250923-grebi25.html">official UBS release</a>.</li>
+<li><strong>Geographic geometry:</strong> <a href="https://www.naturalearthdata.com/downloads/">Natural Earth</a> (1:110m countries and 1:10m populated places, public domain).</li>
+<li><strong>Reproducible source code:</strong> All verification checks, poster replication, audit figures, static redesign, and interactive explorer generation live step by step in <code>Housing_Risk_Project2.ipynb</code>.</li>
+</ul>
+</article>
+</body>
+</html>

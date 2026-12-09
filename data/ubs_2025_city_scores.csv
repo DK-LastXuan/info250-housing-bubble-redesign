@@ -1,0 +1,22 @@
+published_order,city,bubble_risk_score,risk_category
+1,Miami,1.73,High
+2,Tokyo,1.59,High
+3,Zurich,1.55,High
+4,Los Angeles,1.11,Elevated
+5,Dubai,1.09,Elevated
+6,Amsterdam,1.06,Elevated
+7,Geneva,1.05,Elevated
+8,Toronto,0.80,Moderate
+9,Sydney,0.80,Moderate
+10,Madrid,0.77,Moderate
+11,Frankfurt,0.76,Moderate
+12,Vancouver,0.76,Moderate
+13,Munich,0.64,Moderate
+14,Singapore,0.55,Moderate
+15,Hong Kong,0.44,Low
+16,London,0.34,Low
+17,San Francisco,0.28,Low
+18,New York,0.26,Low
+19,Paris,0.25,Low
+20,Milan,0.01,Low
+21,São Paulo,-0.10,Low
