@@ -131,11 +131,11 @@ Visual literacy improves one honest graphic at a time. Before sharing or publish
 
 <div class="community-card">
   <div class="community-title">Open Sharing &amp; Community Publication</div>
-  <p>The notebook, data, and interactive article are available through GitHub. Social and community links will be added after publication.</p>
+  <p>Our notebook, data, and interactive essay are shared publicly:</p>
   <ul class="community-list">
-    <li><strong>GitHub Repository &amp; Live Page:</strong> <a href="https://github.com/DK-LastXuan/info250-housing-bubble-redesign" target="_blank" rel="noopener noreferrer">GitHub repository</a> · <a href="https://dk-lastxuan.github.io/info250-housing-bubble-redesign/" target="_blank" rel="noopener noreferrer">Browse the live article</a> — Notebook, data, and hosted HTML.</li>
-    <li><strong>X / Twitter Thread:</strong> <span class="pending-tag">Pending URL</span> — Before/after visual thread.</li>
-    <li><strong>Community Article:</strong> <span class="pending-tag">Pending URL</span> — Public blog edition.</li>
+    <li><strong>GitHub &amp; Live Page:</strong> <a href="https://github.com/DK-LastXuan/info250-housing-bubble-redesign" target="_blank" rel="noopener noreferrer">Repository</a> · <a href="https://dk-lastxuan.github.io/info250-housing-bubble-redesign/" target="_blank" rel="noopener noreferrer">GitHub Pages</a>.</li>
+    <li><strong>X / Twitter:</strong> <a href="https://x.com/Frank88325487/status/2130718496925585863" target="_blank" rel="noopener noreferrer">#MakeoverMonday thread</a>.</li>
+    <li><strong>Makeover Monday (2026 W2):</strong> <a href="https://makeovermonday.vercel.app/submissions/2026/2" target="_blank" rel="noopener noreferrer">2026 W2 gallery</a> (submitted via official portal; awaiting listing).</li>
   </ul>
 </div>
 
