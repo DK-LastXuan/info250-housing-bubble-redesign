@@ -123,7 +123,7 @@ Five practical habits travel directly from this redesign to any chart you build 
 4. **Spend color and ink on data alone.** Match ordered palettes to human intuition, pair hue with shape, and cut decorative clutter.
 5. **Iterate with real readers.** When critique exposes confusion over an extra panel or label, treat that friction as a signal to simplify.
 
-Visual literacy improves one honest graphic at a time. Before sharing or publishing your next chart, ask one simple question: *Can every reader find the point they came looking for—and trust the comparison their eyes are making?*
+On the original poster, Vancouver is just number 12 in a list. On the redesigned map, a reader can find it on Canada’s west coast, read its score of 0.76, and decide which city to compare it with. Before sharing your next chart, ask one simple question: *Can every reader find the point they came looking for—and trust the comparison their eyes are making?*
 
 ---
 
