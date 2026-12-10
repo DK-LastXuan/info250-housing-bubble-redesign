@@ -14,7 +14,7 @@ Few economic metrics feel as personal as housing affordability. Whether you are 
 
 On December 17, 2025, Visual Capitalist and Terzo published *The Biggest Real Estate Bubble Risks* ([original poster on Voronoi](https://www.voronoiapp.com/real-estate/Mapped-The-Biggest-Housing-Bubble-Risks-Globally-7348)), based on the [2025 UBS Global Real Estate Bubble Index](https://www.ubs.com/global/en/media/display-page-ndp/en-20250923-grebi25.html) (data collected through August 28, 2025). The poster makes a strong first impression: Miami, Tokyo, and Zurich anchor one global story, and a callout highlights Miami’s steep price-to-rent gap.
 
-Yet a quick lookup exposes deeper cracks. Find **Toronto** in the North American circle below: a blue spike carries its name, rank (`#8`), and score (`0.8`). Now try **Vancouver**. Its name sits four places after Toronto along the top strip, but on the map it has no name, badge, or score. You see the *order*, not the *gap*.
+Yet a quick lookup exposes deeper cracks. Find **Toronto** in the North American circle below: a blue spike carries its name, rank (#8), and score (0.8). Now try **Vancouver**. Its name sits four places after Toronto along the top strip, but on the map it has no name, badge, or score. You see the *order*, not the *gap*.
 
 We redesigned this graphic to preserve its global scope and dark style while giving someone looking up Vancouver, Milan, or São Paulo the same clarity as someone looking up Miami.
 
@@ -24,7 +24,7 @@ We redesigned this graphic to preserve its global scope and dark style while giv
 
 Understanding a chart begins with its **context**. The poster targets a broad business and social-media **readership**; its **purpose** is explanatory, summarizing UBS’s 2025 snapshot across 21 cities. The data are **time-sensitive**: each score reflects conditions collected through August 28, 2025 (combining price-to-rent, price-to-income, credit, and construction measures). Higher values signal greater valuation imbalance—not a crash date—and one city never represents an entire country.
 
-Its **visual variables** use four channels: **position** (geography on the map; rank `1`–`21` along the top strip), **length** (spike height for index score), **color** (four ordered risk tiers), and **numbered badges** (linking top-10 cities across views).
+Its **visual variables** use four channels: **position** (geography on the map; rank 1–21 along the top strip), **length** (spike height for index score), **color** (four ordered risk tiers), and **numbered badges** (linking top-10 cities across views).
 
 Before changing anything, we **replicated the poster in Python** from verified UBS scores (checked against report page 5) and Natural Earth geometry (Figures 1–2), exposing every crowding bottleneck in Europe and North America.
 
@@ -59,17 +59,17 @@ Classic cognitive theory notes that human **working memory** holds only a few it
 Adding 11 map labels alone would still leave three structural flaws:
 
 - **Rotated text slows scanning.** All 21 names on the top strip tilt at 45 degrees; horizontal labels read left to right naturally.
-- **Unaligned baselines weaken proportional judgment.** Because spikes rise from different latitudes, readers lack a common origin. **São Paulo’s cyan mark points downward**, yet without a shared zero line or printed score, its negative value (`−0.10`) is easy to miss.
-- **Rounding blurs gaps while missing labels hide ties.** As Figure 4 shows, one-decimal rounding turns Tokyo (`1.59`) and Zurich (`1.55`) into identical `1.6` labels—hiding a `0.04` gap—while Frankfurt (`0.76`) and Vancouver (`0.76`), **tied at the reported two-decimal precision**, lack map scores altogether. Rounding also creates gapped brackets (`below 0.5`, `0.6–1.0`, `1.1–1.5`, `1.6 and above`) instead of UBS’s official thresholds (`< 0.50`, `0.50–1.00`, `1.00–1.50`, `> 1.50`; no surveyed city sits on `0.50`, `1.00`, or `1.50`, and boundary inclusion follows UBS’s methodology).
+- **Unaligned baselines weaken proportional judgment.** Because spikes rise from different latitudes, readers lack a common origin. **São Paulo’s cyan mark points downward**, yet without a shared zero line or printed score, its negative value (−0.10) is easy to miss.
+- **Rounding blurs gaps while missing labels hide ties.** As Figure 4 shows, one-decimal rounding turns Tokyo (1.59) and Zurich (1.55) into identical 1.6 labels—hiding a 0.04 gap—while Frankfurt (0.76) and Vancouver (0.76), **tied at the reported two-decimal precision**, lack map scores altogether. Rounding also creates gapped brackets (below 0.5, 0.6–1.0, 1.1–1.5, 1.6 and above) instead of UBS’s official thresholds (< 0.50, 0.50–1.00, 1.00–1.50, > 1.50; no surveyed city sits on 0.50, 1.00, or 1.50, and boundary inclusion follows UBS’s methodology).
 
 ![Rounding distortion vs exact tie](figures/fig4_rounding_ties.png)
-*Figure 4. One-decimal rounding blurs Tokyo and Zurich’s `0.04` difference into identical `1.6` labels, while missing labels leave Frankfurt and Vancouver’s `0.76` tie invisible on the map.*
+*Figure 4. One-decimal rounding blurs Tokyo and Zurich’s 0.04 difference into identical 1.6 labels, while missing labels leave Frankfurt and Vancouver’s 0.76 tie invisible on the map.*
 
 ### 3. Revising after feedback: why we dropped our first draft’s extra panel {#feedback}
 
-Strong visualizations emerge through **revision and outside feedback**. Our first redesign draft added a second panel titled *"Gap to next city"* to highlight the sharp `0.44`-point drop after Zurich (`1.55` to `1.11`), alongside a small locator naming only three cities.
+Strong visualizations emerge through **revision and outside feedback**. Our first redesign draft added a second panel titled *"Gap to next city"* to highlight the sharp 0.44-point drop after Zurich (1.55 to 1.11), alongside a small locator naming only three cities.
 
-During an **in-class working-session critique**, reviewers flagged two issues. First, *"gap to next city"* required decoding a second derived axis for differences already visible on one scale. Second, comparing only adjacent rows forced Vancouver (`0.76`) against Munich (`0.64`, gap `0.12`) instead of Toronto (`0.80`, gap `0.04`) (Figure 5), while naming only three cities on a 21-dot locator discarded geographic information from the original poster.
+During an **in-class working-session critique**, reviewers flagged two issues. First, *"gap to next city"* required decoding a second derived axis for differences already visible on one scale. Second, comparing only adjacent rows forced Vancouver (0.76) against Munich (0.64, gap 0.12) instead of Toronto (0.80, gap 0.04) (Figure 5), while naming only three cities on a 21-dot locator discarded geographic information from the original poster.
 
 ![Earlier draft vs revised shared scale](figures/fig5_draft_comparison.png)
 *Figure 5. Worked reconstruction on four selected cities contrasting our earlier adjacent-gap draft (left) with a shared score axis (right; zoomed to 0.60–0.85 for local detail), letting readers compare any pair freely.*
@@ -91,10 +91,10 @@ Figure 6 presents our revised static visualization. It retains every surveyed ci
 
 Five targeted changes drive the improvement—and generalize to other charts:
 
-1. **A shared zero-baseline lollipop scale.** Anchoring all 21 stems at `0` restores **proportional representation**. Names read horizontally, two-decimal scores align cleanly, pairs tied at the reported precision (`Toronto`/`Sydney` `0.80`; `Frankfurt`/`Vancouver` `0.76`) match visibly, and **São Paulo (`−0.10`)** extends left of zero. *General rule:* use one zero-based axis whenever rankings carry magnitudes or negative values.
-2. **Higher data-ink ratio.** We stripped heavy boxes, halos, rank medallions, map graticules, and 21 colorful flags—over half containing bright red that competes with High-risk crimson—using muted 3-letter ISO codes (`USA`, `CAN`, `CHE`) instead. Subtle four-tier bands, colored rank digits, and a borderless summary (`21`, `3`, `1.73`, `−0.10`) keep hierarchy clean. *General rule:* cut decoration competing with data.
-3. **Ordered hues paired with distinct shapes.** Matching **proceduralization** (cool = calm, red = alert), we use a monotonic palette (**steel blue `■` → warm gold `●` → burnt orange `◆` → crimson `▲`**) plus four shapes so risk classes stay readable without relying on color alone. *General rule:* pair ordered palettes with redundant shapes.
-4. **Direct labeling across three maps.** **The world overview labels six cities, while the enlarged North America (A) and Europe (B) insets label the remaining fifteen (`6` and `9` respectively)**—each showing name and exact score (`Vancouver 0.76`, `Zurich 1.55`). Clean `A / B` labels replace diagonal zoom lines that would slice across continents. *General rule:* pair crowded regions with labeled insets.
+1. **A shared zero-baseline lollipop scale.** Anchoring all 21 stems at 0 restores **proportional representation**. Names read horizontally, two-decimal scores align cleanly, pairs tied at the reported precision (Toronto/Sydney 0.80; Frankfurt/Vancouver 0.76) match visibly, and **São Paulo (−0.10)** extends left of zero. *General rule:* use one zero-based axis whenever rankings carry magnitudes or negative values.
+2. **Higher data-ink ratio.** We stripped heavy boxes, halos, rank medallions, map graticules, and 21 colorful flags—over half containing bright red that competes with High-risk crimson—using muted 3-letter ISO codes (USA, CAN, CHE) instead. Subtle four-tier bands, colored rank digits, and a borderless summary (21, 3, 1.73, −0.10) keep hierarchy clean. *General rule:* cut decoration competing with data.
+3. **Ordered hues paired with distinct shapes.** Matching **proceduralization** (cool = calm, red = alert), we use a monotonic palette (**steel blue ■ → warm gold ● → burnt orange ◆ → crimson ▲**) plus four shapes so risk classes stay readable without relying on color alone. *General rule:* pair ordered palettes with redundant shapes.
+4. **Direct labeling across three maps.** **The world overview labels six cities, while the enlarged North America (A) and Europe (B) insets label the remaining fifteen (6 and 9 respectively)**—each showing name and exact score (Vancouver 0.76, Zurich 1.55). Clean A / B labels replace diagonal zoom lines that would slice across continents. *General rule:* pair crowded regions with labeled insets.
 5. **Offline interactive linking.** Built from the same Python SVG, Figure 7 applies **Shneiderman’s framework**: **Relate** (click any city row or map label for single-city focus across views while dimming the other 20), **Filter** (tier buttons to **highlight** a class), and **Details-on-demand** (tooltips, tie alerts, Miami’s price-to-rent context, and guided tour), plus a keyboard-accessible *View maps* control on narrow screens.
 
 <div class="wide-showcase interactive-wrapper" id="figure-7">
@@ -107,7 +107,7 @@ Five targeted changes drive the improvement—and generalize to other charts:
 
 ## Final Reflections and Trade-Offs
 
-Our automated SVG audit verifies that all **21 city names, two-decimal scores, and interactive attributes** are present in the vector output (`6` global, `6` North America, `9` Europe), preserving both reported ties and São Paulo’s negative value; manual checks across desktop and 390 px mobile viewports confirmed label separation and horizontal scroll usability.
+Our automated SVG audit verifies that all **21 city names, two-decimal scores, and interactive attributes** are present in the vector output (6 global, 6 North America, 9 Europe), preserving both reported ties and São Paulo’s negative value; manual checks across desktop and 390 px mobile viewports confirmed label separation and horizontal scroll usability.
 
 Still, every design involves trade-offs. Giving all 21 markets equal clarity requires a wider layout than a vertical phone poster, so narrow screens rely on horizontal scrolling, the *View maps* shortcut, or the city dropdown. Moreover, a single 2025 snapshot documents valuation imbalances through August 28, 2025—not future crash timing. Where a publication only wants a quick teaser on three outliers, selective callouts may suffice; whenever readers are invited to look up *their own city*, completeness and honest scales matter far more than dramatic spikes.
 
